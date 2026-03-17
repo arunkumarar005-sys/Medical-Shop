@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Shop</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  </head>
+  <style>
+    html,
+    body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+    body {
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    .custom-navbar {
+      background: #ffffff;
+      padding: 12px 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      transition: 0.3s;
+    }
+
+    .brand-logo:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: #1e2a5a;
+      font-weight: 500;
+      margin-left: 20px;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: #0d6efd;
+    }
+
+    .footer {
+      background: #1e2a5a;
+      color: #fff;
+      padding: 60px 0 20px;
+    }
+
+    .footer-title {
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .footer-heading {
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #ccc;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      margin-right: 10px;
+      font-size: 18px;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #1e88e5;
+    }
+
+    .footer-contact {
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 15px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .section {
+      padding: 20px 0;
+    }
+
+    h2,
+    h3,
+    h4 {
+      color: #1e2a5a;
+    }
+
+    .header-img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .intro-text {
+      color: #555;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .card-box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      transition: 0.3s;
+      height: 100%;
+    }
+
+    .card-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .icon-box {
+      font-size: 30px;
+      color: #0d6efd;
+      margin-bottom: 10px;
+    }
+
+    .story-box {
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .story-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .story-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+
+    .product-box {
+      background: #eef2ff;
+      padding: 30px;
+      border-radius: 12px;
+    }
+
+    .btn-primary {
+      padding: 10px 25px;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .header-img {
+        height: 220px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .tips-hero {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .tip-card img {
+        height: 200px;
+      }
+
+      .tip-text p {
+        font-size: 14px;
+      }
+    }
+    @media (max-width: 768px) {
+      .product-card img {
+        height: 120px;
+      }
+
+      .product-name {
+        font-size: 14px;
+      }
+    }
+    @media (max-width: 768px) {
+      .hero-content {
+        bottom: 15px;
+      }
+
+      .hero-btn {
+        padding: 8px 18px;
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 991px) {
+      .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+      }
+    }
+  </style>
+  <body>
+    <nav class="navbar navbar-expand-lg custom-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img src="Assests/images/logo.jpg" alt="Logo" class="brand-logo" />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Products</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="ing.html">Our Ingredients</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="tips.html">Tips & Resources</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Flip the Script</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="section" data-aos="fade-up">
+        <img src="Assests/images/f-1.jpg" class="header-img" />
+      </div>
+
+      <div class="section text-center" data-aos="fade-right">
+        <h2 class="fw-bold mb-3">Antibiotics</h2>
+        <p class="intro-text col-md-8 mx-auto">
+          Antibiotics are essential medicines used to treat infections. Misuse
+          and overuse can lead to antibiotic resistance, making treatments less
+          effective.
+        </p>
+      </div>
+
+      <div class="section text-center" data-aos="fade-left">
+        <h3 class="fw-bold mb-3">What is Antibiotic Resistance?</h3>
+        <p class="intro-text col-md-8 mx-auto">
+          Antibiotic resistance occurs when bacteria evolve and stop responding
+          to medicine, making infections harder to treat.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3 class="text-center fw-bold mb-5" data-aos="fade-right">
+          The Silent Threat
+        </h3>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card-box" data-aos="fade-up">
+              <i class="bi bi-people icon-box"></i>
+              Millions of people are affected globally each year.
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card-box" data-aos="fade-up">
+              <i class="bi bi-exclamation-triangle icon-box"></i>
+              Misuse of antibiotics accelerates resistance.
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card-box" data-aos="fade-up">
+              <i class="bi bi-cash icon-box"></i>
+              Treatments become more expensive and complex.
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card-box" data-aos="fade-up">
+              <i class="bi bi-shield-check icon-box"></i>
+              Responsible use can prevent resistance.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section text-center">
+        <h3 class="fw-bold mb-5" data-aos="fade-right">Efforts to Help</h3>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card-box" data-aos="fade-up">
+              <i class="bi bi-globe icon-box"></i>
+              Global health initiatives
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card-box" data-aos="fade-up">
+              <i class="bi bi-book icon-box"></i>
+              Public education programs
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card-box" data-aos="fade-up">
+              <i class="bi bi-cpu icon-box"></i>
+              Medical research investment
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" data-aos="fade-up">
+        <div class="row align-items-center product-box">
+          <div class="col-md-6">
+            <img src="Assests/images/last.png" class="img-fluid rounded" />
+          </div>
+
+          <div class="col-md-6">
+            <h3 class="fw-bold mb-3">How Products Help</h3>
+            <p class="intro-text">
+              Over-the-counter medicines help manage symptoms without
+              unnecessary antibiotic use, reducing the risk of resistance.
+            </p>
+            <button class="btn btn-primary">Learn More</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h5 class="footer-title">Mucinex</h5>
+            <p class="footer-text">
+              Relief for cold, flu, and chest congestion symptoms with trusted
+              solutions.
+            </p>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h6 class="footer-heading">Products</h6>
+            <ul class="footer-links">
+              <li><a href="#">Cough & Chest</a></li>
+              <li><a href="#">Cold & Flu</a></li>
+              <li><a href="#">Sinus</a></li>
+              <li><a href="#">Sore Throat</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h6 class="footer-heading">Resources</h6>
+            <ul class="footer-links">
+              <li><a href="#">Tips & Articles</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Health Guide</a></li>
+              <li><a href="#">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 mb-4">
+            <h6 class="footer-heading">Follow Us</h6>
+
+            <div class="social-icons">
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-twitter"></i></a>
+              <a href="#"><i class="bi bi-youtube"></i></a>
+            </div>
+
+            <p class="footer-contact mt-3">
+              📞 866-682-4639 <br />
+              ✉ info@example.com
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom text-center mt-4">
+          <p>© 2026 Mucinex. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+  </body>
+</html>
